@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUK 묵 — 천천히 갈아, 오래 남도록</title>
+<meta name="description" content="먹의 다섯 가지 농담에서 출발한 손·몸·공간의 케어. 묵(MUK).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238E2F1F'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23ECE8DF' font-family='serif'%3E%E5%A2%A8%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#ECE8DF">
+<meta property="og:title" content="MUK 묵 — 천천히 갈아, 오래 남도록">
+<meta property="og:image" content="assets/lineup.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@300;400&family=Noto+Serif+KR:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="blend.css">
+<link rel="stylesheet" href="i18n.css">
+</head>
+<body>
+<p class="notice">₩50,000 이상 무료 배송 · 모든 주문은 한지로 포장합니다</p>
+<header class="top" id="top">
+  <a class="top-side" href="#/store">묵 서촌</a>
+  <a class="logo" href="#/" aria-label="MUK 홈">MUK</a>
+  <div class="top-end">
+    <div class="langs" id="langs" role="group" aria-label="언어"></div>
+    <button class="bag-btn" type="button" id="bagOpen">장바구니 <span id="bagCount">0</span></button>
+  </div>
+  <nav aria-label="주 메뉴">
+    <a href="#/shop" data-nav="shop">전체 제품</a>
+    <a href="#/shop/손" data-nav="shop/손">손</a>
+    <a href="#/shop/몸" data-nav="shop/몸">몸</a>
+    <a href="#/shop/공간" data-nav="shop/공간">공간</a>
+    <a href="#/shop/세트" data-nav="shop/세트">선물</a>
+    <a href="#/blend" data-nav="blend">향 조합</a>
+    <a href="#/story" data-nav="story">이야기</a>
+    <a href="#/store" data-nav="store">매장</a>
+    <a href="#/brand" data-nav="brand">브랜딩</a>
+  </nav>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="foot-mark">墨</div>
+  <div class="foot-cols">
+    <div><h4>제품</h4><a href="#/shop">전체 보기</a><a href="#/product/cheong">핸드 워시</a><a href="#/product/nong">바디 오일</a><a href="#/product/cho">인센스</a><a href="#/product/set-hand">선물 세트</a></div>
+    <div><h4>묵</h4><a href="#/blend">향 조합 체험</a><a href="#/story">이야기</a><a href="#/store">매장과 리필</a><a href="#/help">배송·교환 안내</a><a href="#/brand">브랜드 북</a></div>
+    <div><h4>묵 서촌</h4><p>서울 종로구, 골목 안쪽<br>화—일 11:00–19:00</p></div>
+  </div>
+  <p class="foot-note">MUK(묵)은 포트폴리오를 위해 만든 가상의 브랜드입니다. 제품, 가격, 매장 정보는 실제가 아닙니다.</p>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="bag" id="bag" aria-label="장바구니" aria-hidden="true" inert>
+  <div class="bag-head"><h2>장바구니</h2><button type="button" id="bagClose">닫기</button></div>
+  <ul id="bagList"></ul>
+  <div class="bag-foot">
+    <div class="bag-total"><span>합계</span><strong id="bagTotal">₩0</strong></div>
+    <button type="button" class="btn solid" id="checkout">주문하기</button>
+    <p class="bag-msg" id="bagShip" role="status"></p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="i18n.js"></script>
+<script src="label.js"></script>
+<script src="brand.js"></script>
+<script src="blend.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

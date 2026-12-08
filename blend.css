@@ -1,0 +1,87 @@
+/* 향 조합 체험 */
+.blend-head { border: 0; padding-top: 36px; padding-bottom: 24px; }
+.blend-head h1 { font-size: clamp(28px, 2.6vw, 38px); margin-bottom: 4px; }
+.blend { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pad); padding: 0 var(--pad); align-items: start; }
+.paper-col { position: sticky; top: calc(var(--head) + 20px); width: min(100%, max(320px, calc(100svh - var(--head) - 150px))); justify-self: center; }
+.paper { position: relative; aspect-ratio: 1; background: #F3EFE6; border: 1px solid var(--line); overflow: hidden; }
+.paper canvas { display: block; width: 100%; height: 100%; }
+.paper-empty { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font: 300 18px/2 var(--ko); color: var(--ink-soft); }
+.paper-empty[hidden] { display: none; }
+.layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.layers:empty { display: none; }
+.layers div { border-top: 1px solid var(--ink); padding-top: 8px; }
+.layers dt { font-size: 12px; color: var(--ink-soft); margin-bottom: 4px; }
+.layers dd { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 300 17px var(--ko); }
+.layers button { display: flex; align-items: center; gap: 8px; font: inherit; }
+.layers button:hover { text-decoration: underline; text-underline-offset: 5px; }
+.layers i, .note-card h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+
+.steps > section { border-top: 1px solid var(--ink); padding: 14px 0 22px; }
+.steps h2 { display: flex; align-items: baseline; gap: 12px; font-size: 18px; margin-bottom: 12px; }
+.steps h2 span, .steps h2 small { font: 400 12px var(--mono); }
+.steps h2 small { margin-left: auto; color: var(--ink-soft); }
+.notes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.notes button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 4px; border: 1px solid var(--line); font-size: 13px; white-space: nowrap; }
+.notes button i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+.notes button:hover { border-color: var(--ink); }
+.notes button[aria-disabled="true"] { opacity: .4; }
+.notes button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.note-card { margin-top: 14px; padding: 16px 18px; background: #F3EFE6; min-height: 136px; }
+.note-card h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 18px; }
+.note-card h3 small { margin-left: auto; font: 400 12px var(--mono); color: var(--ink-soft); }
+.note-card dl div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.note-card dt { color: var(--ink-soft); }
+.note-empty, .note-full { font-size: 13px; color: var(--ink-soft); }
+.note-full { margin-top: 8px; color: var(--seal); }
+
+#strength { width: 100%; accent-color: var(--ink); }
+.range-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-soft); }
+
+.grind p { margin-bottom: 14px; }
+.grind .btn:disabled { opacity: .35; }
+
+/* 종이 위에서 갈기 */
+.grind-ring, .grind-zone, .stick, .grind-guide { position: absolute; opacity: 0; pointer-events: none; transition: opacity .4s; }
+.grind-ring { inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: .6; }
+.grind-ring circle { stroke: rgba(18, 17, 16, .16); stroke-dasharray: 1 3; }
+.grind-ring .done-ring { stroke: var(--seal); stroke-width: 1.2; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.grind-zone { inset: 12%; border-radius: 50%; }
+.stick { width: 9%; height: 22%; margin: -11% 0 0 -4.5%; display: grid; place-items: center; background: linear-gradient(90deg, #4A453E, #26231F); color: #D8D2C4; font: 300 20px var(--ko); box-shadow: 10px 14px 28px rgba(0, 0, 0, .35); }
+.grind-guide { left: 0; right: 0; bottom: 14px; text-align: center; font-size: 13px; color: var(--ink-soft); }
+.paper.ready .grind-ring, .paper.ready .stick, .paper.ready .grind-guide { opacity: 1; }
+.paper.ready .grind-zone { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; }
+.paper.ready .grind-zone:active { cursor: grabbing; }
+.paper.grinding .grind-guide, .paper.is-ground .grind-guide, .paper.is-ground .stick, .paper.is-ground .grind-ring { opacity: 0; }
+.paper.is-ground .grind-zone { pointer-events: none; }
+
+.result { display: grid; grid-template-columns: 1fr 1fr; gap: var(--pad); margin-top: 72px; padding: 64px var(--pad); background: var(--paper-deep); scroll-margin-top: var(--head); }
+.result[hidden] { display: none; }
+.result-tone b { display: grid; place-items: center; width: 150px; height: 150px; margin-bottom: 24px; border-radius: 50%; background: var(--tone); color: var(--paper); font: 300 84px/1 var(--ko); }
+.result-tone b.light { color: var(--ink); }
+.result-tone h2 { margin-bottom: 6px; }
+.result-tone > p { color: var(--ink-soft); }
+.result-tone .info { margin: 28px 0; }
+.result-tone .info div { grid-template-columns: 90px 1fr; }
+.result-actions { display: flex; gap: 24px; }
+.result-products h3 { margin-bottom: 4px; }
+.muted { color: var(--ink-soft); margin-bottom: 20px; }
+.result-products li a { display: grid; grid-template-columns: 90px 1fr; gap: 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.result-products li img { height: 112px; }
+.result-products li span > * { display: block; font-style: normal; }
+.result-products li small { font: 400 11px var(--mono); color: var(--ink-soft); }
+.result-products li b { font: 300 18px var(--ko); }
+.result-products li em { font-size: 13px; color: var(--ink-soft); }
+.result-products .btn { margin-top: 20px; }
+
+@media (max-width: 860px) {
+  .blend, .result { grid-template-columns: 1fr; }
+  .paper-col { position: relative; top: 0; width: min(100%, max(300px, 64svh)); }
+  .notes { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* 재료 10개는 두 줄(5개씩)로. 좁은 화면에서는 색 점을 이름 위에 둡니다. */
+.notes { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 600px) {
+  .notes { gap: 6px; }
+  .notes button { flex-direction: column; gap: 4px; padding: 8px 2px; font-size: 12px; }
+}
